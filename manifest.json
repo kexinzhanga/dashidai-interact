@@ -1,6 +1,6 @@
 {
   "name": "互动插件",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "manifest_version": 1,
   "description": "传送门、陷阱、机关和环境伤害",
   "icon": "https://kexinzhanga.github.io/dashidai-interact/icon.svg",
