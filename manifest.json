@@ -1,8 +1,8 @@
 {
   "name": "互动插件",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "manifest_version": 1,
-  "description": "传送门、陷阱、机关和环境伤害",
+  "description": "放置传送门、陷阱和门窗，给地图物件添加机关、宝箱或环境效果。",
   "icon": "https://kexinzhanga.github.io/dashidai-interact/icon.svg",
   "background_url": "https://kexinzhanga.github.io/dashidai-interact/background.html",
   "action": {
