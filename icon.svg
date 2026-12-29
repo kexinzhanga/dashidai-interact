@@ -1,1 +1,8 @@
-<svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 36c-12-13-2-32 10-32s22 19 10 32M20 33c-10-13 3-29 9-16 3 7-4 12-5 6M6 42h36M7 7l3 3m31-3-3 3M2 22h4m36 0h4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+ <g fill="#000">
+  <path fill-rule="evenodd" d="M24 1l3.9 4.5a19 19 0 0 1 14.6 14.6L47 24l-4.5 3.9a19 19 0 0 1-14.6 14.6L24 47l-3.9-4.5A19 19 0 0 1 5.5 27.9L1 24l4.5-3.9A19 19 0 0 1 20.1 5.5ZM24 8a16 16 0 1 0 .01 0Z"/>
+  <path id="wave" d="M20 10.7C30 8 38 17 37 26c-2-8-11-13-18-6 0-4 4-7 9-7-2.5-1.6-5-2.1-8-2.3Z"/>
+  <use href="#wave" transform="rotate(120 24 24)"/><use href="#wave" transform="rotate(240 24 24)"/>
+  <path d="M24 18l1.6 4.4L30 24l-4.4 1.6L24 30l-1.6-4.4L18 24l4.4-1.6Z"/>
+ </g>
+</svg>
