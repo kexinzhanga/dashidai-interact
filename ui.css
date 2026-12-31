@@ -108,3 +108,59 @@ input::-webkit-slider-thumb{appearance:none;background:#e5c998;border:2px solid 
 input::-moz-range-thumb{background:#ead6a2;border-color:#9e723a;border-radius:1px;transform:rotate(45deg)}
 label:has(input[type=checkbox]){color:var(--vellum)}
 @media(max-width:300px){main{padding-inline:10px}main>header{margin-inline:-10px;padding-inline:10px}.places{gap:6px}}
+
+html.chestPage,html.chestPage body{margin:0;overflow:hidden;background:transparent!important;height:100%}
+html.chestPage body:before,html.chestPage body:after{display:none!important}
+html.chestPage main{--rarity:#d7b47a;display:grid;grid-template-rows:auto auto minmax(50px,1fr) auto;height:100%;position:relative;padding:20px 21px 19px;color:#e9d8b8;font-family:'Songti SC','SimSun',serif;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--rarity) 26%,#241c16),transparent 62%),repeating-linear-gradient(128deg,transparent 1px,#ae987009 2px,transparent 3px),#100f0ef7;border:1px solid #97744b;box-shadow:inset 0 0 0 4px #13110e,inset 0 0 0 5px #534633,inset 0 0 100px #000;animation:chestIn .27s ease-out both;user-select:none}
+.chestPage main>button{position:absolute;top:14px;right:14px;color:#edd7ae;width:30px;height:30px;padding:0;font-size:21px;line-height:30px;border:none;background:transparent!important;z-index:2}
+.chestPage h1{font-size:23px;line-height:1.4;letter-spacing:.16em;font-weight:400;text-align:center;margin:0 30px;color:#f1dbb4;text-shadow:0 2px 4px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chestPage .rewardLine{display:flex;gap:16px;align-items:center;font-size:13px;letter-spacing:3px;color:var(--rarity);margin:5px 28px 0}
+.chestPage .rewardLine:before,.chestPage .rewardLine:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ab8d57)}
+.chestPage .rewardLine:after{transform:rotate(180deg)}
+.hoard{position:relative;isolation:isolate;display:grid;place-items:center;min-height:0}
+.hoard .treasure{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-2;filter:drop-shadow(0 12px 10px #000c);pointer-events:none;animation:unseal .7s ease-out both}
+.hoard:after{position:absolute;content:'';pointer-events:none;inset:0;z-index:-1;background:radial-gradient(ellipse at 49% 46%,var(--rarity),transparent 55%);mix-blend-mode:color;opacity:.8}
+.hoard ul{position:relative;display:flex;justify-content:center;align-content:flex-start;align-items:center;flex-wrap:wrap;gap:9px;width:min(100%,366px);padding:12px 3px;overflow:auto;max-height:min(88%,235px);margin:0;scrollbar-width:thin;animation:treasureList .4s ease-out both}
+.chestPage .relic{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;flex:none;color:var(--item);background:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--item) 16%,#181512) 2%,#110f0e 81%);box-shadow:0 5px 13px #000c,inset 0 0 0 3px #14120f,inset 0 0 0 4px #9e87574f,0 0 10px color-mix(in srgb,var(--item) 56%,transparent);border:1px solid color-mix(in srgb,var(--item) 84%,#65543c);width:clamp(82px,22vw,102px);height:99px;padding:7px;text-align:center;gap:2px;outline:none}
+.relic[draggable=true]{cursor:grab}
+.relic span{width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:15px;line-height:21px;text-shadow:0 2px 2px #000}
+.chestPage .relic small{color:color-mix(in srgb,var(--item) 60%,#a39987);font-size:11px;line-height:15px;letter-spacing:2px}
+.relic svg{width:36px;height:36px;color:color-mix(in srgb,var(--item) 68%,#fff6e2);filter:drop-shadow(0 0 5px var(--item));margin-bottom:4px}
+.chestPage .relic:hover,.chestPage .relic:focus-visible{box-shadow:inset 0 0 14px color-mix(in srgb,var(--item) 30%,transparent),0 4px 12px #000b,0 0 12px var(--item);border-color:#fcf4d5}
+.relic>*{pointer-events:none}
+.pouch{border-top:1px solid #886a42;padding:9px 5px 4px;background:linear-gradient(#b494580d,transparent)}
+.bagTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;letter-spacing:1px}
+.bagTitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bagTitle small{color:#bfae8d;flex-shrink:0}
+.slots{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;align-items:center;padding:7px 2px 4px;min-height:64px}
+.chestPage .slots .relic{width:76px;height:59px;padding:5px;box-shadow:inset 0 0 0 2px #120f0d}
+.slots .relic svg{width:24px;height:24px;margin-bottom:0}
+.slots .relic span{font-size:12px;line-height:16px}
+.slots .relic small{display:none}
+.receiving{outline:1px solid #eacc8a;box-shadow:inset 0 0 34px #d1a65a4d}
+.chestPage [role=tooltip]{position:absolute;z-index:3;pointer-events:none;padding:12px 15px;width:min(264px,90vw);max-height:65vh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;background:linear-gradient(135deg,#231f1afb,#0b0a09fa);border:1px solid color-mix(in srgb,var(--item) 70%,#715a40);box-shadow:0 6px 18px #000d,inset 0 0 0 3px #171410;font-size:14px;line-height:1.55}
+.chestPage [role=tooltip] strong{color:var(--item);font-size:16px;font-weight:500}
+.chestPage [role=tooltip] small{display:block;color:#b7a88e}
+.chestPage [role=tooltip] p{border-top:1px solid #81663788;padding-top:6px;margin-top:6px;color:#e5dbca}
+.chestPage [role=tooltip] em{font-style:normal;font-size:12px;color:#ccad71;display:block;margin-top:6px}
+.emptyBox{letter-spacing:4px;background:#15100fe8;padding:10px 26px;border:1px solid #af956a}
+.emptyPack{font-size:13px;letter-spacing:2px;width:100%;text-align:center;padding:13px;border:1px dashed #795e3b;color:#c1ac84}
+html.chestPage #toast{background:#211b13fa;color:#f5deb2;border:1px solid #88704c;bottom:146px;left:50%;right:auto;transform:translateX(-50%);min-width:164px;max-width:90%;width:max-content;pointer-events:none;text-align:center}
+@keyframes chestIn{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+@keyframes unseal{0%{filter:brightness(.4)}35%{filter:brightness(1.45) drop-shadow(0 0 19px var(--rarity))}}
+@keyframes treasureList{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.chestPage *{animation:none!important}}
+@media(max-width:366px),(max-height:410px){html.chestPage main{padding:13px}.chestPage h1{font-size:18px}.chestPage .relic{width:26vw;height:78px}.relic svg{width:25px;height:25px;margin:0}.relic span{font-size:13px}.slots{min-height:38px}.emptyPack{padding:6px}.pouch{padding:5px 0}.bagTitle{letter-spacing:0;font-size:12px}.bagTitle small{font-size:11px}}
+#rarityList{display:grid;gap:8px;max-height:233px;overflow-y:auto}
+.lootEdit{padding:6px 4px 7px;border-bottom:1px solid #78644655}
+#rarityList label{display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:9px}
+#rarityList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rarityList select{font-size:13px;padding:6px;color:inherit}
+#rarityList .row{margin-top:5px}
+#rarityList .row select{width:78px}
+#rarityList .row textarea{flex:1;min-width:0;min-height:33px;padding:6px;font-size:13px}
+#rarityList .row textarea:focus{min-height:64px}
+.chestPage .relic[draggable=true]:active{filter:brightness(1.2)}
+.grabbing,.grabbing *{cursor:grabbing!important}.grabbing [role=tooltip]{display:none}
+
+
