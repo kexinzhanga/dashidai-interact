@@ -151,9 +151,20 @@ html.chestPage #toast{background:#211b13fa;color:#f5deb2;border:1px solid #88704
 @keyframes treasureList{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html.chestPage *{animation:none!important}}
 @media(max-width:366px),(max-height:410px){html.chestPage main{padding:13px}.chestPage h1{font-size:18px}.chestPage .relic{width:26vw;height:78px}.relic svg{width:25px;height:25px;margin:0}.relic span{font-size:13px}.slots{min-height:38px}.emptyPack{padding:6px}.pouch{padding:5px 0}.bagTitle{letter-spacing:0;font-size:12px}.bagTitle small{font-size:11px}}
-#rarityList{display:grid;gap:8px;max-height:233px;overflow-y:auto}
-.lootEdit{padding:6px 4px 7px;border-bottom:1px solid #78644655}
-#rarityList label{display:grid;grid-template-columns:minmax(0,1fr) 108px;align-items:center;gap:9px}
+#rarityList{display:grid;gap:8px;max-height:286px;overflow-y:auto}
+.lootEdit{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid #78644655}
+#rarityList .lootArt{display:grid;gap:3px;text-align:center}
+#rarityList .lootArt label{position:relative;width:48px;height:48px;display:grid;grid-template-columns:1fr;place-items:center;margin:0 auto;cursor:pointer;overflow:hidden;border:1px solid #947448;background:radial-gradient(ellipse,#453728,#121110);box-shadow:inset 0 0 0 3px #15110c}
+#rarityList .lootArt label:is(:hover,:focus-within){border-color:#ffdb90;filter:brightness(1.25)}
+#rarityList .lootArt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#rarityList .lootArt :is(button,small){font-size:11px;color:#dfcbab;padding:0;line-height:19px;min-height:18px;background:none;border:none;box-shadow:none}
+#rarityList .lootArt button:hover{color:#ffac92}
+#rarityList .lootArt svg{width:24px;color:#e5c895}
+#rarityList .itemArt,.chestPage .relic .itemArt{width:42px;height:42px;object-fit:contain;pointer-events:none}
+.chestPage .relic .itemArt{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--item) 62%,transparent));margin-bottom:1px}
+.chestPage .slots .relic .itemArt{width:25px;height:25px;margin:0}
+#rarityList .lootConfig{min-width:0}
+#rarityList label{display:grid;grid-template-columns:minmax(0,1fr) 97px;align-items:center;gap:9px}
 #rarityList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #rarityList select{font-size:13px;padding:6px;color:inherit}
 #rarityList .row{margin-top:5px}
@@ -162,5 +173,7 @@ html.chestPage #toast{background:#211b13fa;color:#f5deb2;border:1px solid #88704
 #rarityList .row textarea:focus{min-height:64px}
 .chestPage .relic[draggable=true]:active{filter:brightness(1.2)}
 .grabbing,.grabbing *{cursor:grabbing!important}.grabbing [role=tooltip]{display:none}
+@media(max-width:366px),(max-height:410px){.chestPage .hoard .relic .itemArt{height:29px;width:29px}}
+
 
 
